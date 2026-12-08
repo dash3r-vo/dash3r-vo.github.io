@@ -224,7 +224,6 @@ details.arch { margin-top: 22px; }
 details.arch summary { cursor: pointer; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
 @media (max-width: 700px) { .ctabs { grid-template-columns: 1fr 1fr; } .ctab { font-size: 12px; } .vbox .snd { right: 8px; bottom: 8px; padding: 4px 10px; font-size: 12px; } }
 .band .stats div { background: #fff; }
-.chartcard { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px 4px; }
 .trechart { width: 100%; height: auto; display: block; font-family: inherit; }
 .trechart .gl { stroke: #eceef2; stroke-width: 1; }
 .trechart .tk { fill: #3f4552; font-size: 14px; }
@@ -254,3 +253,46 @@ details.arch summary { cursor: pointer; font-weight: 600; color: var(--accent); 
 .ctabs.c6{grid-template-columns:repeat(6,1fr)}
 @media (max-width:700px){.ctabs.c6{grid-template-columns:repeat(2,1fr)}}
 #dashvid,#crashvid{cursor:pointer}
+
+/* TRE vs S-ATE chart, drawn by assets/trechart.js */
+.chartcard { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; }
+.tc-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; color: #3f4552; margin: 0 2px 8px; }
+.tc-stats b { color: #1d2129; font-weight: 600; }
+.tc-stats .tc-n { color: #8a909b; }
+.tc-plot { position: relative; }
+.tc-plot svg { display: block; overflow: visible; font-family: inherit; }
+.tc-plot .gl { stroke: #eceef2; }
+.tc-plot .tk { fill: #6b7280; font-size: 12px; }
+.tc-plot .ax { fill: #3f4552; font-size: 13px; }
+.tc-plot .frame { fill: none; stroke: #c9cdd4; }
+.tc-plot .fit { stroke: #1d2129; stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .7; }
+.tc-plot .ld { stroke: var(--c); stroke-width: 1.1; }
+.tc-plot .pt { fill: var(--c); stroke: #fff; stroke-width: 1.5; transition: r .15s; }
+.tc-plot .lb { fill: var(--c); font-size: 13px; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.tc-plot .ours .lb { font-weight: 700; font-size: 14px; }
+.tc-plot .hit { fill: transparent; cursor: pointer; outline: none; }
+.tc-plot g.m { transition: opacity .2s; }
+.tc-plot svg.hov g.m:not(.on) { opacity: .25; }
+.tc-plot g.on .pt { r: 9; }
+.tc-plot svg .pt, .tc-plot svg .lb, .tc-plot svg .ld { opacity: 0; transition: opacity .4s, r .15s; }
+.tc-plot svg.in .pt, .tc-plot svg.in .lb, .tc-plot svg.in .ld { opacity: 1; }
+.tc-plot svg.in g.m:nth-of-type(1) * { transition-delay: .40s } .tc-plot svg.in g.m:nth-of-type(2) * { transition-delay: .35s }
+.tc-plot svg.in g.m:nth-of-type(3) * { transition-delay: .30s } .tc-plot svg.in g.m:nth-of-type(4) * { transition-delay: .25s }
+.tc-plot svg.in g.m:nth-of-type(5) * { transition-delay: .20s } .tc-plot svg.in g.m:nth-of-type(6) * { transition-delay: .15s }
+.tc-plot svg.in g.m:nth-of-type(7) * { transition-delay: .10s } .tc-plot svg.in g.m:nth-of-type(8) * { transition-delay: .05s }
+.tc-plot svg.hov * { transition-delay: 0s !important; }
+.tc-tip { position: absolute; pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 14px)); transition: opacity .12s;
+  background: #1d2129; color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 13px; line-height: 1.35; white-space: nowrap;
+  display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(0,0,0,.18); z-index: 2; }
+.tc-tip.show { opacity: 1; }
+.tc-tip b { filter: brightness(1.35); }
+.tc-tip em { font-style: normal; font-weight: 600; }
+.tc-tip.below { transform: translate(-50%, 16px); }
+.tc-tip.left { transform: translate(-88%, calc(-100% - 14px)); }
+.tc-tip.left.below { transform: translate(-88%, 16px); }
+.tc-tip.right { transform: translate(-12%, calc(-100% - 14px)); }
+.tc-tip.right.below { transform: translate(-12%, 16px); }
+@media (max-width: 480px) { .tc-stats .tc-n { display: none; } .tc-plot .lb { font-size: 12px; } .tc-plot .ours .lb { font-size: 13px; } }
+.tc-leg { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-size: 13px; color: #3f4552; margin: 6px 4px 0; }
+.tc-leg i { width: 26px; border-top: 1.5px dashed #1d2129; opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .tc-plot svg .pt, .tc-plot svg .lb, .tc-plot svg .ld { opacity: 1; transition: none; } }
