@@ -8,13 +8,13 @@
 <meta name="description" content="Dash3R is a feed-forward metric visual odometry model that learns from 24M unlabeled dashcam clips. Dash3R-Bench scores ego-motion where no ground truth exists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body>
 <nav class="topnav">
   <div class="wrap navin">
     <a href="#top" class="brand"><i></i>Dash3R</a>
-    <div class="navlinks"><a href="#wild">In the wild</a><a href="#results">Results</a><a href="#method">How it works</a><a href="#bench">Dash3R-Bench</a><a href="#qual">Examples</a><a href="#video">Video</a><a href="#bibtex">BibTeX</a></div>
+    <div class="navlinks"><a href="#why">Why</a><a href="#results">Results</a><a href="#method">How it works</a><a href="#bench">Dash3R-Bench</a><a href="#qual">Examples</a><a href="#video">Video</a><a href="#bibtex">BibTeX</a></div>
   </div>
 </nav>
 
@@ -43,22 +43,30 @@
 
 <main>
   <div class="band">
-  <section class="wrap" id="wild">
-    <h2>Dash3R on unseen dashcam video</h2>
-    <p class="lede">Night, rain, snow and dense traffic from consumer dashcams. Dash3R's predicted metric ego-motion, drawn on the road ahead.</p>
-    <video class="media" muted loop playsinline autoplay preload="metadata" src="media/video/predictions_grid.mp4"></video>
+  <section class="wrap" id="why">
+    <h2>Why dashcam ego-motion is unsolved</h2>
+    <p class="lede">Dashcam video never records how the camera moved. Labels exist only for instrumented fleets, and benchmarks only test that labeled tip.</p>
+    <div class="ctabs" id="whytabs" role="tablist" aria-label="Problem">
+      <button class="ctab on" role="tab" data-src="s_problem"><b>1 · No motion label</b>Video has no ego-motion<span class="pf"></span></button>
+      <button class="ctab" role="tab" data-src="s_fleet"><b>2 · Labels need a fleet</b>RTK, lidar, few cities<span class="pf"></span></button>
+      <button class="ctab" role="tab" data-src="s_autolabel"><b>3 · Auto-label the rest?</b>Train small, label big<span class="pf"></span></button>
+      <button class="ctab" role="tab" data-src="s_iceberg"><b>4 · Benchmarks see the tip</b>Fails silently below<span class="pf"></span></button>
+    </div>
+    <video id="whyvid" class="media sv" muted playsinline preload="auto" poster="media/video/s_problem_poster.jpg" src="media/video/s_problem.mp4"></video>
   </section>
   </div>
 
   <section class="wrap" id="results">
     <h2>Results</h2>
-    <p class="lede">Lowest trajectory error with ground truth, and lowest TRE without it. Bars are sorted best first; hover for values, or open the table.</p>
+    <p class="lede">Lowest trajectory error with ground truth, and lowest TRE without it.</p>
     <div class="stats">
       <div><b>6.9&times;</b><span>lower S-ATE than the strongest baseline on Dash3R-Bench GT</span></div>
       <div><b>&lt;2%</b><span>metric scale error on held-out fleet driving</span></div>
       <div><b>1.15%</b><span>TRE on dashcam video, lowest of all methods (next best 1.37%)</span></div>
     </div>
-    <div id="numbers" class="nm" style="margin-top:22px">
+    <h3 class="subh">All methods, all benchmarks</h3>
+    <p class="cap" style="margin:0 0 12px">Bars are sorted best first; hover for values, or open the table.</p>
+    <div id="numbers" class="nm">
       <div class="nm-panel"><div class="nm-menu" id="nmtabs" role="tablist" aria-label="Benchmark"></div><div class="nm-card" id="nmchart"></div></div>
     </div>
   </section>
@@ -69,80 +77,70 @@
     <p class="lede">Dash3R maps a 16-frame clip to metric relative poses and a clip scale. In training, a world model reads a small latent action from each pose token and predicts the next frame's frozen DINOv3 features, so unlabeled dashcam clips can only shape the pose tokens.</p>
     <img class="figimg" src="media/img/architecture.jpg" alt="Dash3R architecture: a ViT-L encoder and frame/global aggregator feed pose, scale and point heads; during training a world model predicts frozen DINOv3 features of the next frame from a latent action read from the pose token." loading="lazy">
     <p class="cap">At inference only the encoder, aggregator and pose and scale heads run; the world model is discarded.</p>
-    <div class="three">
-      <div><span class="n">1</span><h3>Look like a dashcam</h3><p>Labeled clips get random tilt, windshield reflections, vignetting, blur, flare, noise, fog and occlusions.</p></div>
-      <div><span class="n">2</span><h3>Learn from 24M unlabeled clips</h3><p>Dashcam video enters only through the world-model loss, shaping the tokens the pose head decodes.</p></div>
-      <div><span class="n">3</span><h3>Widen the motion</h3><p>Synthetic drones, free 6-DoF cameras, ground robots and synthetic driving add motion fleet logs never show.</p></div>
-    </div>
-    <div id="ablations" class="nm" style="margin-top:30px">
-      <h3 class="subh" style="margin-top:0">Ablations</h3>
-      <div class="nm-panel"><div class="nm-menu" id="abtabs" role="tablist" aria-label="Ablation"></div><div class="nm-card" id="abchart"></div></div>
-    </div>
   </section>
   </div>
 
   <section class="wrap" id="bench">
-    <h2>Dash3R-Bench: ego-motion where no ground truth exists</h2>
-    <p class="lede">Two splits of 1,000 thirty-second clips. The GT split pairs held-out fleet driving with RTK/INS and measures metric accuracy. The dashcam split comes from online video with no labels and is scored by track reprojection error (TRE).</p>
-    <img class="figimg" src="media/img/bench_overview.jpg" alt="Dash3R-Bench: GT split frames with ground-truth paths, and dashcam split frames with static point tracks." loading="lazy">
+    <h2>Dash3R-Bench</h2>
+    <p class="lede">2,000 thirty-second driving clips in two splits. GT split: 1,000 clips of held-out Wayve fleet driving with RTK/INS ground truth. Dashcam split: 1,000 clips of online dashcam video with no labels.</p>
+    <video class="media sv" muted loop playsinline preload="metadata" poster="media/video/bench_wall_poster.jpg" src="media/video/bench_wall.mp4" aria-label="Zooming out from one clip to all 1,000 clips of the Dash3R-Bench GT split."></video>
+    <p class="cap">All 1,000 clips of the GT split. Faces and licence plates are blurred.</p>
 
-    <h3 class="subh">Leaderboard</h3>
-    <div class="tblwrap">
-      <table class="lb">
-        <thead>
-          <tr><th rowspan="2">Method</th><th colspan="4" class="grp">GT split (RTK/INS)</th><th class="grp">Dashcam split</th></tr>
-          <tr><th>S-ATE (m) &darr;</th><th>RPE (&deg;) &darr;</th><th>RTE (m) &darr;</th><th>Scale err. (%) &darr;</th><th>TRE (%) &darr;</th></tr>
-        </thead>
-        <tbody>
-          <tr class="ours"><td>Dash3R (ours)</td><td><b>0.957</b></td><td><b>0.224</b></td><td><b>0.233</b></td><td><b>1.71</b></td><td><b>1.15</b></td></tr>
-          <tr><td>LA-Pose</td><td>6.65</td><td>0.870</td><td>1.65</td><td>34.5</td><td>2.98</td></tr>
-          <tr><td>VGGT-&Omega;</td><td>10.1</td><td>1.06</td><td>&ndash;</td><td>&ndash;</td><td>1.45</td></tr>
-          <tr><td>OpenVO</td><td>12.0</td><td>0.939</td><td>2.13</td><td>17.0</td><td>3.65</td></tr>
-          <tr><td>Depth Anything 3</td><td>13.2</td><td>1.14</td><td>1.97</td><td>17.4</td><td>1.60</td></tr>
-          <tr><td>Rig3R</td><td>13.4</td><td>1.09</td><td>&ndash;</td><td>&ndash;</td><td>2.38</td></tr>
-          <tr><td>ViPE</td><td>17.1</td><td>0.526</td><td>3.19</td><td>43.8</td><td>1.37</td></tr>
-          <tr><td>MegaSaM</td><td>32.7</td><td>2.05</td><td>3.69</td><td>41.6</td><td>3.56</td></tr>
-        </tbody>
-      </table>
+    <h3 class="subh" id="tre">How TRE scores a video without ground truth</h3>
+    <p class="lede">Track points that stay still, place them in 3D with the predicted camera motion, then project them back into every frame. Right motion lands them on their tracks; wrong motion misses, and the miss is the score.</p>
+    <div class="ctabs" id="tretabs" role="tablist" aria-label="TRE steps">
+      <button class="ctab on" role="tab" data-t="0"><b>1 · Track static points</b>Same tracks for every model<span class="pf"></span></button>
+      <button class="ctab" role="tab" data-t="5.28"><b>2 · Triangulate them</b>Using the predicted motion<span class="pf"></span></button>
+      <button class="ctab" role="tab" data-t="10.08"><b>3 · Reproject &amp; measure</b>Right motion lands on the tracks<span class="pf"></span></button>
+      <button class="ctab" role="tab" data-t="13.68"><b>4 · Wrong motion</b>The miss is plain to see<span class="pf"></span></button>
     </div>
-    <p class="cap">S-ATE is Sim(3)-aligned. Rig3R and VGGT-&Omega; predict up to scale, so they have no RTE or scale error. Bold: best in column.</p>
+    <video id="trevid" class="media sv" muted loop playsinline preload="metadata" poster="media/video/tre_full_poster.jpg" src="media/video/tre_full.mp4" aria-label="TRE in four steps on a real night-time clip"></video>
 
-    <h3 class="subh" id="tre">What TRE measures</h3>
-    <p class="lede">A point tracker follows static points through the clip. With a method's predicted poses, each point is triangulated and projected back into every frame. Red lines join where the point was seen and where the poses put it: wrong poses leave misses that no 3D point can fix. TRE is the average miss as a percentage of image size.</p>
-    <img class="figimg" src="media/img/tre_example.jpg?v=2" alt="One tunnel clip from the dashcam split with tracked points and their reprojections for VGGT-Omega, OpenVO, ViPE and Dash3R; baselines show long red misses, Dash3R almost none." loading="lazy">
-    <p class="cap">One tunnel clip from the dashcam split. Green dot: tracked point; &times;: where the method&rsquo;s poses put it; red line: the miss. Dash3R&rsquo;s misses are too short to see.</p>
 
     <div class="split" style="margin-top:34px">
       <div>
         <h3>TRE follows ground-truth error</h3>
-        <p>On the 1,000 GT clips, a method's TRE tracks its Sim(3)-aligned trajectory error, so TRE can stand in where ground truth cannot exist.</p>
+        <p>On the 1,000 GT clips, methods with lower TRE also have lower trajectory error, so TRE can stand in where ground truth cannot exist.</p>
         <p>TRE cannot see metric scale; the GT split measures that.</p>
       </div>
-      <img class="figimg" src="media/img/tre_vs_ate.jpg" alt="TRE versus Sim(3)-aligned ATE on Dash3R-Bench GT across methods, with a linear fit." loading="lazy">
+      <div class="chartcard"><svg class="trechart" viewBox="0 0 640 440" role="img" aria-label="Log-log scatter of TRE on the GT split against trajectory error (S-ATE) for eight methods: lower TRE goes with lower error, and Dash3R is lowest on both."><line x1="70" x2="614" y1="337.0" y2="337.0" class="gl"/><text x="60" y="341.5" class="tk" text-anchor="end">1</text><line x1="70" x2="614" y1="248.7" y2="248.7" class="gl"/><text x="60" y="253.2" class="tk" text-anchor="end">3</text><line x1="70" x2="614" y1="152.0" y2="152.0" class="gl"/><text x="60" y="156.5" class="tk" text-anchor="end">10</text><line x1="70" x2="614" y1="63.8" y2="63.8" class="gl"/><text x="60" y="68.3" class="tk" text-anchor="end">30</text><text x="120.2" y="400" class="tk" text-anchor="middle">1.5</text><text x="199.5" y="400" class="tk" text-anchor="middle">2</text><text x="311.3" y="400" class="tk" text-anchor="middle">3</text><text x="452.0" y="400" class="tk" text-anchor="middle">5</text><text x="581.5" y="400" class="tk" text-anchor="middle">8</text><line x1="109.2" x2="109.2" y1="26" y2="378" class="floor"/><text x="117.2" y="40" class="fl">TRE of the ground-truth poses</text><circle cx="554.3" cy="56.8" r="6.5" class="pt"/><text x="540.3" y="61.8" text-anchor="end" class="lb">MegaSaM</text><circle cx="279.7" cy="109.1" r="6.5" class="pt"/><text x="279.7" y="94.1" text-anchor="middle" class="lb">ViPE</text><circle cx="297.1" cy="128.3" r="6.5" class="pt"/><text x="309.1" y="124.3" text-anchor="start" class="lb">Rig3R</text><circle cx="263.6" cy="151.3" r="6.5" class="pt"/><text x="261.6" y="176.3" text-anchor="middle" class="lb">VGGT-Ω</text><circle cx="212.6" cy="129.6" r="6.5" class="pt"/><text x="199.6" y="134.6" text-anchor="end" class="lb">Depth Anything 3</text><circle cx="343.5" cy="137.1" r="6.5" class="pt"/><text x="356.5" y="146.1" text-anchor="start" class="lb">OpenVO</text><circle cx="199.2" cy="184.8" r="6.5" class="pt"/><text x="186.2" y="189.8" text-anchor="end" class="lb">LA-Pose</text><circle cx="111.8" cy="340.5" r="15" class="halo"/><circle cx="111.8" cy="340.5" r="8" class="pt ours"/><text x="127.8" y="346.5" text-anchor="start" class="lb ours">Dash3R</text><text x="342" y="426" class="ax" text-anchor="middle">TRE on the GT split (%, log scale)</text><text transform="translate(18 202) rotate(-90)" class="ax" text-anchor="middle">Trajectory error, S-ATE (m, log scale)</text></svg></div>
     </div>
   </section>
 
   <div class="band">
   <section class="wrap" id="qual">
     <h2>Qualitative comparison</h2>
-    <div class="tabs" id="qtabs"><button class="tab on" data-p="q-gt">GT split</button><button class="tab" data-p="q-dash">Dashcam split</button><button class="tab" data-p="q-crash">Crashes</button></div>
+    <div class="tabs" id="qtabs"><button class="tab on" data-p="q-gt">GT split</button><button class="tab" data-p="q-dash">Dashcam split</button></div>
     <div id="q-gt">
-      <img class="figimg" src="media/img/qual_gt.jpg" alt="GT split: predicted next 5 s of motion for VGGT-Omega, OpenVO, ViPE and Dash3R against RTK/INS ground truth." loading="lazy">
-      <p class="cap">The next 5&nbsp;s of predicted motion against RTK/INS ground truth (white dashes). Baselines are scaled to the ground-truth path length; Dash3R is not.</p>
+      <div class="ctabs c5" id="qvtabs" role="tablist" aria-label="GT-split clips">
+        <button class="ctab on" role="tab" data-src="qual_0037"><b>Freeway interchange</b>Daytime<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="qual_0619"><b>Suburban bends</b>Low sun<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="qual_0974"><b>Country road</b>Tight curves<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="qual_0346"><b>City junction</b>Night<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="qual_0042"><b>Unlit road</b>Night<span class="pf"></span></button>
+      </div>
+      <video id="qualvid" class="media sv" muted playsinline preload="auto" poster="media/video/qual_0037_poster.jpg" src="media/video/qual_0037.mp4" aria-label="Predicted next 5 s of motion for VGGT-Omega, OpenVO, ViPE and Dash3R against RTK/INS ground truth"></video>
+      <div class="qlegend"><span><i class="lg-gt"></i>Ground truth (RTK/INS)</span><span><i class="lg-ours"></i>Dash3R</span><span><i class="lg-base"></i>Baseline</span></div>
+      <p class="cap">Each panel draws the next 5&nbsp;s of predicted motion on the road, with a top-down view in the corner. Baselines are scaled to the ground-truth path length; Dash3R is not.</p>
     </div>
     <div id="q-dash" hidden>
-      <img class="figimg" src="media/img/qual_dashcam.jpg" alt="Dashcam split: tracked points and their reprojections for VGGT-Omega, OpenVO, ViPE and Dash3R." loading="lazy">
-      <p class="cap">Each red line joins an observed track point to its reprojection under the method's poses.</p>
-    </div>
-    <div id="q-crash" hidden>
-      <img class="figimg" src="media/img/nexar_crash.jpg" alt="Nexar crash and near-collision clips with predicted rotation curves for Depth Anything 3, OpenVO and Dash3R." loading="lazy">
-      <p class="cap">Real crash and near-collision dashcam clips from Nexar: predicted rotation around the annotated incident. There are no ground-truth poses.</p>
+      <div class="ctabs c6" id="qdtabs" role="tablist" aria-label="Dashcam-split clips">
+        <button class="ctab on" role="tab" data-src="dash_0205"><b>Mountain road</b>Night<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="dash_0025"><b>Coastal bridge</b>Sunset<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="dash_0538"><b>Suburban turns</b>Overcast<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="dash_0017"><b>City expressway</b>Dusk<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="dash_0075"><b>Snowy town</b>Left turn<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="dash_0308"><b>Desert junction</b>Daytime<span class="pf"></span></button>
+      </div>
+      <video id="dashvid" class="media sv" muted playsinline preload="none" poster="media/video/dash_0205_poster.jpg" src="media/video/dash_0205.mp4" aria-label="Predicted next 5 s of motion for VGGT-Omega, OpenVO, ViPE and Dash3R on internet dashcam video"></video>
+      <div class="qlegend"><span><i class="lg-ours"></i>Dash3R</span><span><i class="lg-base"></i>Baseline</span></div>
+      <p class="cap">Internet dashcam video with no ground truth. Each panel draws the next 5&nbsp;s of predicted motion on the road. Baselines are scaled to Dash3R’s path length.</p>
     </div>
   </section>
   </div>
 
   <section class="wrap" id="video">
-    <h2>Dash3R in two and a half minutes</h2>
+    <h2>Video</h2>
     <video class="media" controls playsinline preload="metadata" poster="media/video/dash3r_video_poster.jpg" src="media/video/dash3r_video.mp4"></video>
   </section>
 
@@ -156,6 +154,7 @@
 <footer class="wrap foot">This page is licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
 
 <script src="assets/results.js?v=2" defer></script>
+<script src="assets/video.js?v=5" defer></script>
 <script>
 document.querySelectorAll('#qtabs .tab').forEach((b, _, all) => b.addEventListener('click', () => {
   all.forEach(x => { x.classList.toggle('on', x === b); document.getElementById(x.dataset.p).hidden = x !== b; });
