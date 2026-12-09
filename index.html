@@ -8,7 +8,7 @@
 <meta name="description" content="Dash3R is a feed-forward metric visual odometry model that learns from 24M unlabeled dashcam clips. Dash3R-Bench scores ego-motion where no ground truth exists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=16">
+<link rel="stylesheet" href="assets/style.css?v=18">
 </head>
 <body>
 <nav class="topnav">
@@ -128,16 +128,17 @@
     </div>
     <div id="q-dash" hidden>
       <div class="ctabs c6" id="qdtabs" role="tablist" aria-label="Dashcam-split clips">
-        <button class="ctab on" role="tab" data-src="dlane_0106"><b>Night expressway</b>Street lights<span class="pf"></span></button>
-        <button class="ctab" role="tab" data-src="dlane_0025"><b>Coastal bridge</b>Sunset<span class="pf"></span></button>
-        <button class="ctab" role="tab" data-src="dlane_0059"><b>Desert canyon</b>Hard shadows<span class="pf"></span></button>
-        <button class="ctab" role="tab" data-src="dlane_0017"><b>City expressway</b>Dusk<span class="pf"></span></button>
-        <button class="ctab" role="tab" data-src="dlane_0075"><b>Snowy town</b>Turns<span class="pf"></span></button>
-        <button class="ctab" role="tab" data-src="dlane_0213"><b>Snowy plains</b>Open road<span class="pf"></span></button>
+        <button class="ctab on" role="tab" data-src="0106"><b>Night expressway</b>Street lights<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="0025"><b>Coastal bridge</b>Sunset<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="0059"><b>Desert canyon</b>Hard shadows<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="0017"><b>City expressway</b>Dusk<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="0075"><b>Snowy town</b>Turns<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="0213"><b>Snowy plains</b>Open road<span class="pf"></span></button>
       </div>
-      <video id="dashvid" class="media sv" muted playsinline preload="none" poster="media/video/dlane_0106_poster.jpg" src="media/video/dlane_0106.mp4" aria-label="Predicted next 5 s of motion for VGGT-Omega, OpenVO, ViPE and Dash3R on internet dashcam video"></video>
-      <div class="qlegend"><span><i class="lg-ours"></i>Dash3R</span><span><i class="lg-base"></i>Baseline</span></div>
-      <p class="cap">Internet dashcam video with no ground truth. Each panel draws the next 5&nbsp;s of predicted motion on the road, with a top-down view in the corner. Camera focal length, height and tilt are estimated per clip from the video. Baselines are scaled to Dash3R’s path length.</p>
+      <div class="vtabs" id="qdview" role="group" aria-label="Overlays"><button class="vtab on" aria-pressed="true" data-layer="tre">Reprojection error</button><button class="vtab on" aria-pressed="true" data-layer="lane">Predicted path</button></div>
+      <video id="dashvid" class="media sv" data-prefix="dboth" muted playsinline preload="none" poster="media/video/dboth_0106_poster.jpg" src="media/video/dboth_0106.mp4" aria-label="Feature-track reprojection error and predicted path for VGGT-Omega, OpenVO, ViPE and Dash3R on internet dashcam video"></video>
+      <div class="qlegend"><span data-layer="tre"><i class="lg-pt"></i>Tracked point</span><span data-layer="tre"><i class="lg-err"></i>Reprojection error, 0 to 3%+</span><span data-layer="lane"><i class="lg-ours"></i>Dash3R path</span><span data-layer="lane"><i class="lg-base"></i>Baseline path</span></div>
+      <p class="cap">Internet dashcam video with no ground truth. The number in each label is the method’s TRE on this clip; lower is better.<span data-layer="tre"> White dots are the benchmark’s tracked points, with faint trails showing where they came from. Each coloured line runs to where the method’s camera poses put that point, so its length is the reprojection error.</span><span data-layer="lane"> The band on the road is the next 5&nbsp;s of predicted motion, with a top-down view in the corner. Camera focal length, height and tilt are estimated per clip from the video; baselines are scaled to Dash3R’s path length.</span></p>
     </div>
   </section>
   </div>
@@ -157,7 +158,7 @@
 <footer class="wrap foot">This page is licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
 
 <script src="assets/results.js?v=2" defer></script>
-<script src="assets/video.js?v=5" defer></script>
+<script src="assets/video.js?v=7" defer></script>
 <script src="assets/trechart.js?v=3" defer></script>
 <script>
 document.querySelectorAll('#qtabs .tab').forEach((b, _, all) => b.addEventListener('click', () => {

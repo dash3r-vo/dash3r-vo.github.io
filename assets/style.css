@@ -296,3 +296,14 @@ details.arch summary { cursor: pointer; font-weight: 600; color: var(--accent); 
 .tc-leg { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-size: 13px; color: #3f4552; margin: 6px 4px 0; }
 .tc-leg i { width: 26px; border-top: 1.5px dashed #1d2129; opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .tc-plot svg .pt, .tc-plot svg .lb, .tc-plot svg .ld { opacity: 1; transition: none; } }
+
+/* dashcam view toggle + TRE legend */
+.vtabs { display: inline-flex; gap: 2px; padding: 3px; margin: 2px 0 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.vtab { border: 0; background: transparent; color: var(--fg); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.vtab.on { background: var(--fg); color: #fff; }
+.vtab::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; border: 1.5px solid currentColor; vertical-align: 1px; }
+.vtab.on::before { background: currentColor; }
+.qlegend span[hidden], .cap span[hidden] { display: none; }
+.qlegend .lg-pt { width: 12px; height: 12px; border: 1.5px solid #333; border-radius: 50%; background: #fff; }
+.qlegend .lg-err { width: 64px; height: 6px; border: 0; border-radius: 3px; background: linear-gradient(90deg, #3cd26e, #ffd23c 33%, #ff463c); }
+@media (max-width: 480px) { .qlegend { gap: 8px 16px; font-size: 13px; } }

@@ -28,12 +28,13 @@
     const go = (i, play) => {
       cur = (i + tabs.length) % tabs.length;
       tabs.forEach((t, k) => { t.classList.toggle('on', k === cur); t.setAttribute('aria-selected', k === cur); t.querySelector('.pf').style.width = k < cur ? '100%' : '0'; });
-      const s = tabs[cur].dataset.src;
+      const s = (wv.dataset.prefix ? wv.dataset.prefix + '_' : '') + tabs[cur].dataset.src;
       wv.poster = `media/video/${s}_poster.jpg`;
       wv.src = `media/video/${s}.mp4`;
       if (play) wv.play().catch(() => {});
     };
     tabs.forEach((t, k) => t.addEventListener('click', () => go(k, true)));
+    wv.reload = () => go(cur, true);
     wv.addEventListener('ended', () => go(cur + 1, inView.get(wv) !== false));
     wv.addEventListener('timeupdate', () => {
       if (wv.duration) tabs[cur].querySelector('.pf').style.width = (100 * wv.currentTime / wv.duration).toFixed(1) + '%';
@@ -42,6 +43,21 @@
   chapters('whytabs', 'whyvid');
   chapters('qvtabs', 'qualvid');
   chapters('qdtabs', 'dashvid');
+
+  // dashcam split: overlay layers (reprojection error, predicted path), each on/off; keeps clip and time
+  const dv = document.getElementById('dashvid');
+  const lb = [...document.querySelectorAll('#qdview .vtab')];
+  const PFX = { 'tre,lane': 'dboth', 'tre': 'dtre', 'lane': 'dlane', '': 'dnone' };
+  lb.forEach(b => b.addEventListener('click', () => {
+    const on = !b.classList.contains('on');
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    const act = lb.filter(o => o.classList.contains('on')).map(o => o.dataset.layer);
+    document.querySelectorAll('#q-dash [data-layer]:not(.vtab)').forEach(e => { e.hidden = !act.includes(e.dataset.layer); });
+    const t = dv.currentTime, playing = !dv.paused;
+    dv.dataset.prefix = PFX[act.join(',')];
+    dv.addEventListener('loadedmetadata', () => { try { dv.currentTime = t; } catch (e) {} if (!playing) dv.pause(); }, { once: true });
+    dv.reload();
+  }));
 })();
 
 // TRE steps: one video, clickable chapter tabs that seek
