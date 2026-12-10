@@ -307,3 +307,20 @@ details.arch summary { cursor: pointer; font-weight: 600; color: var(--accent); 
 .qlegend .lg-pt { width: 12px; height: 12px; border: 1.5px solid #333; border-radius: 50%; background: #fff; }
 .qlegend .lg-err { width: 64px; height: 6px; border: 0; border-radius: 3px; background: linear-gradient(90deg, #3cd26e, #ffd23c 33%, #ff463c); }
 @media (max-width: 480px) { .qlegend { gap: 8px 16px; font-size: 13px; } }
+
+.btiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0 0; }
+.btile { margin: 0; }
+.bimg { position: relative; border-radius: 12px; overflow: hidden; background: var(--card); }
+.bimg img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.bpill { position: absolute; left: 12px; top: 12px; background: rgba(15,17,22,.78); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; backdrop-filter: blur(6px); }
+.bpill::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: var(--accent); vertical-align: 1px; }
+.btile.dc .bpill::before { background: #ee8a3c; }
+.btile figcaption { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; }
+.btile figcaption b { font-size: 34px; letter-spacing: -0.02em; line-height: 1; }
+.btile.gt figcaption b { color: var(--accent); } .btile.dc figcaption b { color: #e07a2a; }
+.btile figcaption span { color: var(--muted); font-size: 15px; line-height: 1.35; }
+.brel { list-style: none; padding: 0; margin: 22px 0 26px; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.brel::before { content: "Released"; font-weight: 700; font-size: 14px; align-self: center; margin-right: 4px; }
+.brel li { font-size: 14px; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 12px 5px 28px; position: relative; }
+.brel li::before { content: ""; position: absolute; left: 11px; top: 50%; width: 8px; height: 4px; border-left: 2px solid #16a34a; border-bottom: 2px solid #16a34a; transform: translateY(-70%) rotate(-45deg); }
+@media (max-width: 760px) { .btiles { grid-template-columns: 1fr; } }

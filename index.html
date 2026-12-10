@@ -8,7 +8,7 @@
 <meta name="description" content="Dash3R is a feed-forward metric visual odometry model that learns from 24M unlabeled dashcam clips. Dash3R-Bench scores ego-motion where no ground truth exists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=20">
 </head>
 <body>
 <nav class="topnav">
@@ -81,7 +81,16 @@
 
   <section class="wrap" id="bench">
     <h2>Dash3R-Bench</h2>
-    <p class="lede">2,000 thirty-second driving clips in two splits. GT split: 1,000 clips of held-out Wayve fleet driving with RTK/INS ground truth. Dashcam split: 1,000 clips of online dashcam video with no labels.</p>
+    <p class="lede">We release <strong>Dash3R-Bench</strong>, a public benchmark for ego-motion on in-the-wild driving video: 2,000 clips in two complementary splits.</p>
+    <div class="btiles">
+      <figure class="btile gt"><div class="bimg"><img src="media/img/bench_gt_mosaic.jpg" alt="Nine clips from the GT split" loading="lazy"><span class="bpill">GT split</span></div>
+        <figcaption><b>1,000</b><span>fleet clips with metric RTK/INS ground truth</span></figcaption></figure>
+      <figure class="btile dc"><div class="bimg"><img src="media/img/bench_dc_mosaic.jpg" alt="Nine clips from the dashcam split" loading="lazy"><span class="bpill">Dashcam split</span></div>
+        <figcaption><b>1,000</b><span>online dashcam clips, scored by TRE without ground truth</span></figcaption></figure>
+    </div>
+    <ul class="brel">
+      <li>2,000 clips, 30&nbsp;s each</li><li>Ground-truth trajectories &amp; calibration</li><li>Precomputed point tracks</li><li>Evaluation code</li>
+    </ul>
     <video class="media sv" muted loop playsinline preload="metadata" poster="media/video/bench_wall_poster.jpg" src="media/video/bench_wall.mp4" aria-label="Zooming out from one clip to all 1,000 clips of the Dash3R-Bench GT split."></video>
     <p class="cap">All 1,000 clips of the GT split. Faces and licence plates are blurred.</p>
 
@@ -116,13 +125,13 @@
     <div class="tabs" id="qtabs"><button class="tab on" data-p="q-gt">GT split</button><button class="tab" data-p="q-dash">Dashcam split</button></div>
     <div id="q-gt">
       <div class="ctabs c5" id="qvtabs" role="tablist" aria-label="GT-split clips">
-        <button class="ctab on" role="tab" data-src="lane_0037"><b>Freeway interchange</b>Daytime<span class="pf"></span></button>
+        <button class="ctab on" role="tab" data-src="lane_0346"><b>City junction</b>Night<span class="pf"></span></button>
+        <button class="ctab" role="tab" data-src="lane_0037"><b>Freeway interchange</b>Daytime<span class="pf"></span></button>
         <button class="ctab" role="tab" data-src="lane_0619"><b>Suburban bends</b>Low sun<span class="pf"></span></button>
         <button class="ctab" role="tab" data-src="lane_0974"><b>Country road</b>Tight curves<span class="pf"></span></button>
-        <button class="ctab" role="tab" data-src="lane_0346"><b>City junction</b>Night<span class="pf"></span></button>
         <button class="ctab" role="tab" data-src="lane_0042"><b>Unlit road</b>Night<span class="pf"></span></button>
       </div>
-      <video id="qualvid" class="media sv" muted playsinline preload="auto" poster="media/video/lane_0037_poster.jpg" src="media/video/lane_0037.mp4" aria-label="Predicted next 5 s of motion for VGGT-Omega, OpenVO, ViPE and Dash3R against RTK/INS ground truth"></video>
+      <video id="qualvid" class="media sv" muted playsinline preload="auto" poster="media/video/lane_0346_poster.jpg" src="media/video/lane_0346.mp4" aria-label="Predicted next 5 s of motion for VGGT-Omega, OpenVO, ViPE and Dash3R against RTK/INS ground truth"></video>
       <div class="qlegend"><span><i class="lg-gt"></i>Ground truth (RTK/INS)</span><span><i class="lg-ours"></i>Dash3R</span><span><i class="lg-base"></i>Baseline</span></div>
       <p class="cap">Each panel draws the next 5&nbsp;s of predicted motion on the road, with a top-down view in the corner. Baselines are scaled to the ground-truth path length; Dash3R is not.</p>
     </div>
