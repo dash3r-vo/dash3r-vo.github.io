@@ -6,7 +6,6 @@
   // name, TRE %, S-ATE m, colour, label (x, y) in data units, anchor, leader end (x, y)
   const D = [
     ['MegaSaM', 7.248, 32.694, '#9467bd', 7.06, 28.2, 'middle', 7.18, 29.6],
-    ['DROID-SLAM', 3.593, 24.41, '#2ca02c', 3.73, 26.4, 'middle', 3.66, 25.3],
     ['Depth Anything 3', 2.097, 13.211, '#1f77b4', 2.05, 21.2, 'middle', 2.06, 20.6],
     ['ViPE', 2.675, 17.059, '#bcbd22', 2.69, 18.4, 'middle', 2.68, 17.7],
     ['OpenVO', 3.373, 12.037, '#8c564b', 3.5, 11.4, 'start', 3.45, 12.0],
@@ -36,7 +35,7 @@
     const px = v => m.l + (v - X0) / (X1 - X0) * (W - m.l - m.r);
     const py = v => H - m.b - (v - Y0) / (Y1 - Y0) * (H - m.t - m.b);
     const f = v => v.toFixed(1);
-    const o = [`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter of aggregated TRE against S-ATE RMSE for nine methods with a linear fit; Dash3R has the lowest of both.">`];
+    const o = [`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter of aggregated TRE against S-ATE RMSE for eight methods with a linear fit; Dash3R has the lowest of both.">`];
     for (let y = 0; y <= 35; y += 5)
       o.push(`<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${f(py(y))}" y2="${f(py(y))}"/><text class="tk" x="${m.l - 7}" y="${f(py(y) + 4)}" text-anchor="end">${y}</text>`);
     for (let x = 2; x <= 7; x++)
